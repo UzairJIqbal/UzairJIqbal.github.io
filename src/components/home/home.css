@@ -778,9 +778,6 @@
     transform: translateY(-50%);
   }
 }
-.hm-case section p + p {
-  margin-top: 14px;
-}
 .hm-cap {
   font-size: 14px !important;
   color: var(--c-muted) !important;

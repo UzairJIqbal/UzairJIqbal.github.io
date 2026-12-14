@@ -48,7 +48,7 @@ const jsonLd = {
     ...projects.map((p) => ({
       "@type": "CreativeWork",
       name: p.name,
-      url: `${site.url}/projects/${p.slug}/`,
+      url: p.study ? `${site.url}/projects/${p.slug}/` : p.live,
       description: p.line,
       creator: { "@id": person },
     })),

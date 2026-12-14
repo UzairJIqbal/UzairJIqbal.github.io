@@ -137,7 +137,12 @@ export function ProjectLinks({ p, study = true }: { p: Project; study?: boolean 
           Code<span className="hm-sr"> — {p.name}</span>
         </a>
       )}
-      {study && (
+      {p.report && (
+        <a href={p.report} className="hm-link" target="_blank" rel="noreferrer">
+          Eval report<span className="hm-sr"> — {p.name}</span> <span aria-hidden="true">↗</span>
+        </a>
+      )}
+      {study && p.study && (
         <Link href={`/projects/${p.slug}`} className="hm-link" transitionTypes={FORWARD}>
           Case study<span className="hm-sr"> — {p.name}</span> <span aria-hidden="true">→</span>
         </Link>

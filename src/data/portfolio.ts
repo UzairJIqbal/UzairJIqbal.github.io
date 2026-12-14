@@ -52,17 +52,14 @@ export type Status = "Live" | "In progress";
 // Problem · What I built · How it works · Result · What I'd do next.
 export type CaseStudy = {
   built: string;
-  builtMore?: string[]; // extra paragraphs under "What I built"
-  how: { caption: string; steps: string[]; notes?: string[] }; // the diagram: steps left to right
+  how: { caption: string; steps: string[] }; // the diagram: steps left to right
   result: string[];
-  report?: { label: string; href: string }; // link under "Result", e.g. the full eval report
-  shots?: { src: string; alt: string }[]; // extra screenshots under "How it works"; empty = nothing shows
   next: string;
 };
 
 export type Project = {
   name: string;
-  slug: string; // case study lives at /projects/<slug>
+  slug: string; // case study lives at /projects/<slug> (only when `study` is set)
   status: Status;
   year: string;
   role: string; // never a company or job title: these are solo builds
@@ -70,12 +67,13 @@ export type Project = {
   tile: "feature" | "wide" | "normal"; // bento size: 2x2, 2x1, 1x1
   problem: string; // one line
   proof: { value: string; label: string }; // the one big number on the tile
-  study: CaseStudy;
+  study?: CaseStudy; // no study = no case study page; the tile links to `report` instead
   line: string; // what it does, who it's for, one number
   tools: string[]; // 3 or 4 only
   live?: string;
   store?: string; // browser extension store listing
   code?: string;
+  report?: string; // full eval report, linked from the tile
   demo?: string; // 1-minute screen recording (YouTube/Loom). Empty = button hidden.
   image?: string; // screenshot of the live app, in public/portfolio/projects/
 };
@@ -90,38 +88,7 @@ export const projects: Project[] = [
     stack: "Next.js, Convex, MCP",
     tile: "wide",
     problem: "AI coding agents keep repeating mistakes that another agent on the team already learned the hard way.",
-    proof: { value: "53% to 17%", label: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain" },
-    study: {
-      built:
-        "A shared memory for AI coding agents, served over MCP. When one agent (Claude Code, Codex) learns something the hard way, it saves a short typed memory: a decision, a failed approach, a convention or a gotcha, with where it came from (agent, repo, files, commit). Before the next task, any agent on the team recalls what the team already knows. People review, edit and delete memories on a live dashboard.",
-      builtMore: [
-        "Stack: Next.js 16, TypeScript, Convex (reactive queries, vector index, full-text search), Clerk, the MCP TypeScript SDK, Gemini embeddings and Vitest.",
-        "I built it solo and spec first: an AGENTS.md plus one prompt file per feature, built with Claude Code, then reviewed and tested by me. 69 Vitest tests (convex-test) cover keys, rotation, team isolation, recall, the dashboard and the MCP route's auth.",
-      ],
-      how: {
-        caption:
-          "Four MCP tools: remember, recall, list_decisions and supersede. Recall fuses full-text search with vector search (Gemini embeddings), so it finds a memory even when the words differ. Replaced memories drop out of recall.",
-        steps: ["Agent hits a problem", "remember: typed memory with provenance", "Next task: recall what the team knows", "supersede: replace an outdated memory"],
-        notes: [
-          "Teams stay separate: the server decides the team from the login or the agent key, and the client never sends it. Clerk organizations are the teams, and each team has daily caps.",
-          "Agent keys are stored only as hashes. A key is shown once, can be revoked, and can be rotated with a 24 hour grace period.",
-        ],
-      },
-      result: [
-        "Without Team Brain, the agent repeated a known mistake in 16 of 30 tasks (53%). With it, 5 of 30 (17%).",
-        "11 tasks fixed, 0 made worse. McNemar p = 0.003.",
-        "30 tasks frozen before any run, Claude Code headless with Claude Sonnet 5.5.",
-        "Caveats: one run, one model, and the seeded memories describe the mistakes directly.",
-      ],
-      report: {
-        label: "Eval report",
-        href: "https://github.com/UzairJIqbal/team-brain/blob/main/eval/runs/2026-12-13-sonnet-5-5.md",
-      },
-      // Dashboard screenshots go here, e.g. { src: "/portfolio/projects/team-brain-dashboard.webp", alt: "..." }.
-      // Empty for now: the dashboard needs a login.
-      shots: [],
-      next: "Run the eval more than once and with other models, and test memories that don't spell out the mistake.",
-    },
+    proof: { value: "53% to 17%", label: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain (one run, one model)" },
     image: "/portfolio/projects/team-brain.webp",
     status: "Live",
     year: "2026",
@@ -129,6 +96,7 @@ export const projects: Project[] = [
     tools: ["Next.js", "Convex", "MCP", "Clerk"],
     live: "https://team-brain-mauve.vercel.app",
     code: "https://github.com/UzairJIqbal/team-brain",
+    report: "https://github.com/UzairJIqbal/team-brain/blob/main/eval/runs/2026-12-13-sonnet-5-5.md",
     demo: "",
   },
   {
@@ -294,7 +262,7 @@ export const projects: Project[] = [
 export const proofs: { number: string; text: string }[] = [
   {
     number: "53% to 17%",
-    text: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain (one run, Claude Sonnet 5.5)",
+    text: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain (one run, one model: Claude Sonnet 5.5)",
   },
   {
     number: "70 / 72",
@@ -423,3 +391,6 @@ export const services: Service[] = [
     proof: [{ name: "Design sample", href: "https://summit-roofing-cardiff.vercel.app" }],
   },
 ];
+
+// Projects that have a case study page at /projects/<slug>.
+export const studies = projects.filter((p): p is Project & { study: CaseStudy } => !!p.study);

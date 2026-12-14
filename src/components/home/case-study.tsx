@@ -1,9 +1,9 @@
-import { sectionTitles, type Project } from "@/data/portfolio";
+import { sectionTitles, type CaseStudy as Study, type Project } from "@/data/portfolio";
 import { BackLink, Footer, Live, Nav, Page, ProjectLinks, Shared, metaLine } from "./parts";
 import { MotionLayer } from "./motion/motion-layer";
 import "./home.css";
 
-export function CaseStudy({ p }: { p: Project }) {
+export function CaseStudy({ p }: { p: Project & { study: Study } }) {
   const s = p.study;
   return (
     <Page>
@@ -35,9 +35,6 @@ export function CaseStudy({ p }: { p: Project }) {
         <section aria-labelledby="cs-built" data-reveal>
           <h2 id="cs-built">What I built</h2>
           <p>{s.built}</p>
-          {s.builtMore?.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
         </section>
 
         <section aria-labelledby="cs-how">
@@ -48,15 +45,6 @@ export function CaseStudy({ p }: { p: Project }) {
             ))}
           </ol>
           <p className="hm-cap">{s.how.caption}</p>
-          {s.how.notes?.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
-          {s.shots?.map((shot) => (
-            <div key={shot.src} className="hm-shot">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={shot.src} alt={shot.alt} width={960} height={600} decoding="async" loading="lazy" />
-            </div>
-          ))}
         </section>
 
         <section aria-labelledby="cs-result">
@@ -68,14 +56,6 @@ export function CaseStudy({ p }: { p: Project }) {
               </li>
             ))}
           </ul>
-          {s.report && (
-            <div className="hm-links">
-              <a href={s.report.href} className="hm-link" target="_blank" rel="noreferrer">
-                {s.report.label}
-                <span className="hm-sr"> — {p.name}</span> <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          )}
         </section>
 
         <section aria-labelledby="cs-next" data-reveal>
