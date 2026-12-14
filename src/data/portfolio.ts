@@ -16,7 +16,7 @@ export const site = {
   topLine:
     "Full stack & AI engineer who builds AI apps that answer from real data, not guesses, for developers and small businesses.",
   // Proof line: [college] · [biggest number] · [award or result]
-  proof: ["BS CS, COMSATS '27", "5 apps live", "AI chat agent: 70 of 72 test answers right, 0 made-up files"],
+  proof: ["BS CS, COMSATS '27", "6 apps live", "AI chat agent: 70 of 72 test answers right, 0 made-up files"],
   openTo: "Open to remote roles and fixed-price freelance work. Can start now.",
   // One philosophy line under the name in the hero.
   philosophy: "I build AI apps that answer from real data, not guesses, and I prove it with tests.",
@@ -26,7 +26,7 @@ export const site = {
 // stated in this file (site.proof and the Flowlens proof).
 export const heroPortrait = {
   alt: "Uzair Javaid in a black suit, smiling",
-  chips: ["5 apps live", "Flowlens: 70 / 72 right", "BS CS, COMSATS '27"],
+  chips: ["6 apps live", "Flowlens: 70 / 72 right", "BS CS, COMSATS '27"],
 };
 
 // Section headings on the home page, in page order.
@@ -52,8 +52,11 @@ export type Status = "Live" | "In progress";
 // Problem · What I built · How it works · Result · What I'd do next.
 export type CaseStudy = {
   built: string;
-  how: { caption: string; steps: string[] }; // the diagram: steps left to right
+  builtMore?: string[]; // extra paragraphs under "What I built"
+  how: { caption: string; steps: string[]; notes?: string[] }; // the diagram: steps left to right
   result: string[];
+  report?: { label: string; href: string }; // link under "Result", e.g. the full eval report
+  shots?: { src: string; alt: string }[]; // extra screenshots under "How it works"; empty = nothing shows
   next: string;
 };
 
@@ -77,8 +80,57 @@ export type Project = {
   image?: string; // screenshot of the live app, in public/portfolio/projects/
 };
 
-// Order is the bento grid order: biggest tile first, then the wide one.
+// Order is the bento grid order. Wide, feature, wide, then 1x1 tiles fill the
+// 4-column desktop grid with no gaps.
 export const projects: Project[] = [
+  {
+    name: "Team Brain",
+    slug: "team-brain",
+    role: "Solo build",
+    stack: "Next.js, Convex, MCP",
+    tile: "wide",
+    problem: "AI coding agents keep repeating mistakes that another agent on the team already learned the hard way.",
+    proof: { value: "53% to 17%", label: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain" },
+    study: {
+      built:
+        "A shared memory for AI coding agents, served over MCP. When one agent (Claude Code, Codex) learns something the hard way, it saves a short typed memory: a decision, a failed approach, a convention or a gotcha, with where it came from (agent, repo, files, commit). Before the next task, any agent on the team recalls what the team already knows. People review, edit and delete memories on a live dashboard.",
+      builtMore: [
+        "Stack: Next.js 16, TypeScript, Convex (reactive queries, vector index, full-text search), Clerk, the MCP TypeScript SDK, Gemini embeddings and Vitest.",
+        "I built it solo and spec first: an AGENTS.md plus one prompt file per feature, built with Claude Code, then reviewed and tested by me. 69 Vitest tests (convex-test) cover keys, rotation, team isolation, recall, the dashboard and the MCP route's auth.",
+      ],
+      how: {
+        caption:
+          "Four MCP tools: remember, recall, list_decisions and supersede. Recall fuses full-text search with vector search (Gemini embeddings), so it finds a memory even when the words differ. Replaced memories drop out of recall.",
+        steps: ["Agent hits a problem", "remember: typed memory with provenance", "Next task: recall what the team knows", "supersede: replace an outdated memory"],
+        notes: [
+          "Teams stay separate: the server decides the team from the login or the agent key, and the client never sends it. Clerk organizations are the teams, and each team has daily caps.",
+          "Agent keys are stored only as hashes. A key is shown once, can be revoked, and can be rotated with a 24 hour grace period.",
+        ],
+      },
+      result: [
+        "Without Team Brain, the agent repeated a known mistake in 16 of 30 tasks (53%). With it, 5 of 30 (17%).",
+        "11 tasks fixed, 0 made worse. McNemar p = 0.003.",
+        "30 tasks frozen before any run, Claude Code headless with Claude Sonnet 5.5.",
+        "Caveats: one run, one model, and the seeded memories describe the mistakes directly.",
+      ],
+      report: {
+        label: "Eval report",
+        href: "https://github.com/UzairJIqbal/team-brain/blob/main/eval/runs/2026-12-13-sonnet-5-5.md",
+      },
+      // Dashboard screenshots go here, e.g. { src: "/portfolio/projects/team-brain-dashboard.webp", alt: "..." }.
+      // Empty for now: the dashboard needs a login.
+      shots: [],
+      next: "Run the eval more than once and with other models, and test memories that don't spell out the mistake.",
+    },
+    image: "/portfolio/projects/team-brain.webp",
+    status: "Live",
+    year: "2026",
+    line: "Shared memory for AI coding agents over MCP: agents repeated a known mistake in 53% of 30 frozen tasks without it and 17% with it.",
+    tools: ["Next.js", "Convex", "MCP", "Clerk"],
+    live: "https://team-brain-mauve.vercel.app",
+    code: "https://github.com/UzairJIqbal/team-brain",
+    demo: "",
+  },
   {
     name: "Flowlens",
     slug: "flowlens",
@@ -241,6 +293,10 @@ export const projects: Project[] = [
 // Proof: wins with a number on each one.
 export const proofs: { number: string; text: string }[] = [
   {
+    number: "53% to 17%",
+    text: "Repeated agent mistakes on 30 frozen tasks, without and with Team Brain (one run, Claude Sonnet 5.5)",
+  },
+  {
     number: "70 / 72",
     text: "Flowlens chat answers fully right on the immer codebase, with 0 made-up file names (scored in LangSmith).",
   },
@@ -250,7 +306,7 @@ export const proofs: { number: string; text: string }[] = [
   },
   { number: "200+", text: "Vitest tests on NeuraMeet, shipped as 9 pull requests reviewed with CodeRabbit." },
   { number: "17", text: "Spec-driven phases to build Flowlens, each one checked by hand before the next." },
-  { number: "5", text: "Apps live on Vercel today: Flowlens, VerifAI, NeuraMeet, Kunji and JobPilot." },
+  { number: "6", text: "Apps live on Vercel today: Team Brain, Flowlens, VerifAI, NeuraMeet, Kunji and JobPilot." },
 ];
 
 // Skills in groups. Just the names, no bars.
@@ -273,6 +329,7 @@ export const about: string[] = [
 
 // The live apps the status box at the bottom checks.
 export const statusApps = [
+  { name: "Team Brain", url: "https://team-brain-mauve.vercel.app" },
   { name: "Flowlens", url: "https://flowlens-rouge.vercel.app" },
   { name: "VerifAI", url: "https://verifai-phi-one.vercel.app" },
   { name: "NeuraMeet", url: "https://neurameet.vercel.app" },

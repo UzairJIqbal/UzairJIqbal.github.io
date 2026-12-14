@@ -504,7 +504,7 @@ export function Story() {
   }, [loaded, reduced]);
 
   const statProof = proofs.find((p) => p.number === "17");
-  const appsProof = proofs.find((p) => p.number === "5");
+  const appsProof = proofs.find((p) => p.text.startsWith("Apps live"));
   const liveApps = projects.filter((p) => p.live && p.image);
   const comparisons = ["Flowlens", "VerifAI", "NeuraMeet"]
     .map((name) => ({ project: projects.find((p) => p.name === name)!, proof: proofFor(name) }))

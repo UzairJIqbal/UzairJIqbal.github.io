@@ -4,6 +4,7 @@
 
 ## Projects
 
+- [Team Brain](https://uzairjiqbal.github.io/projects/team-brain/): Shared memory for AI coding agents over MCP: agents repeated a known mistake in 53% of 30 frozen tasks without it and 17% with it.
 - [VerifAI](https://uzairjiqbal.github.io/projects/verifai/): A customer-support AI agent plus the test system that grades it: fake customers, an AI judge, a made-up-facts checker and a release gate. Final pass rate 89.7%.
 - [Flowlens](https://uzairjiqbal.github.io/projects/flowlens/): Turns any public TypeScript repo into a map of how its files connect, with an AI chat that answers only from that map. 70 of 72 test answers fully right, 0 made-up files.
 - [Kunji](https://uzairjiqbal.github.io/projects/kunji/): A store for buying digital subscriptions in Pakistani rupees. Logins are delivered into an encrypted vault that only one checked database function can write to.

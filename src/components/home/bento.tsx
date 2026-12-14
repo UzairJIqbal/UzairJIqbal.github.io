@@ -42,7 +42,7 @@ function Tile({ p }: { p: Project }) {
 }
 
 export function Bento() {
-  const apps = proofs.find((p) => p.number === "5");
+  const apps = proofs.find((p) => p.text.startsWith("Apps live"));
   return (
     <section id="work" className="hm-section" aria-labelledby="work-title">
       <SectionHead id="work-title" idx="01" title={sectionTitles.work} />
